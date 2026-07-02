@@ -268,7 +268,7 @@ function Hero() {
       <HeroOrnaments />
       <div className="relative z-10 mx-auto grid min-h-[calc(92svh-6rem)] max-w-7xl items-center gap-12 px-5 pb-16 md:grid-cols-[0.92fr_1.08fr] md:px-8">
         <div className="reveal max-w-3xl">
-          <h1 className="font-serif text-[clamp(4.15rem,10vw,9.3rem)] font-semibold leading-[0.95] tracking-normal text-ink">
+          <h1 className="hero-title font-serif text-[clamp(4.15rem,10vw,9.3rem)] font-semibold leading-[0.95] tracking-normal text-ink">
             《流動的故宮》
           </h1>
           <p className="mt-7 max-w-2xl text-[clamp(1.35rem,3vw,2.65rem)] font-light leading-tight text-bronze">
@@ -312,84 +312,9 @@ function HeroOrnaments() {
 
 function CulturalScroll() {
   return (
-    <div className="relative h-[370px] rounded-sm border border-white/65 bg-white/45 shadow-proposal backdrop-blur-sm md:h-[520px]">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 860 520" aria-hidden="true">
-        <defs>
-          <linearGradient id="scrollWave" x1="0" x2="1">
-            <stop offset="0" stopColor="#7FBFAE" />
-            <stop offset="0.52" stopColor="#2E79A8" />
-            <stop offset="1" stopColor="#D7B76A" />
-          </linearGradient>
-          <linearGradient id="mountainFade" x1="0" x2="1">
-            <stop offset="0" stopColor="#CFE6DF" stopOpacity="0.98" />
-            <stop offset="1" stopColor="#557C6D" stopOpacity="0.7" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 346 C 110 282, 186 354, 278 295 C 381 230, 452 338, 568 258 C 682 181, 750 284, 860 222 L860 520 L0 520 Z"
-          fill="url(#mountainFade)"
-          opacity=".48"
-        />
-        <path
-          d="M52 326 C 126 247, 188 380, 260 288 C 327 204, 400 342, 488 251 C 588 147, 690 330, 818 182"
-          fill="none"
-          stroke="#173F3A"
-          strokeWidth="2"
-          opacity=".24"
-        />
-        <path
-          d="M-6 326 C 108 254, 180 405, 318 332 C 475 250, 577 367, 718 300 C 778 272, 820 245, 884 252"
-          fill="none"
-          stroke="url(#scrollWave)"
-          strokeWidth="7"
-          strokeLinecap="round"
-          opacity=".78"
-        />
-        <path
-          d="M-14 376 C 104 324, 182 458, 322 389 C 466 318, 582 420, 706 364 C 782 329, 820 328, 875 341"
-          fill="none"
-          stroke="#D7B76A"
-          strokeWidth="2"
-          opacity=".82"
-        />
-        <g transform="translate(494 204)" opacity=".82">
-          <rect x="0" y="80" width="204" height="42" rx="18" fill="#F8F4EA" stroke="#173F3A" strokeWidth="4" />
-          <rect x="26" y="91" width="32" height="15" rx="3" fill="#2E79A8" opacity=".45" />
-          <rect x="70" y="91" width="32" height="15" rx="3" fill="#2E79A8" opacity=".45" />
-          <rect x="114" y="91" width="32" height="15" rx="3" fill="#2E79A8" opacity=".45" />
-          <circle cx="48" cy="125" r="8" fill="#173F3A" />
-          <circle cx="156" cy="125" r="8" fill="#173F3A" />
-          <path d="M-35 136 H250" stroke="#173F3A" strokeWidth="4" strokeLinecap="round" opacity=".55" />
-        </g>
-        <g transform="translate(244 180)" opacity=".64">
-          <path d="M0 132 H156 M20 132 V64 H136 V132 M44 64 V28 H112 V64 M74 28 V0" stroke="#557C6D" strokeWidth="5" fill="none" />
-          <path d="M8 82 H148" stroke="#D7B76A" strokeWidth="3" />
-        </g>
-        <g transform="translate(606 84)" opacity=".48">
-          <rect x="48" y="52" width="18" height="106" fill="#2E79A8" />
-          <rect x="78" y="28" width="20" height="130" fill="#557C6D" />
-          <rect x="110" y="70" width="14" height="88" fill="#7FBFAE" />
-          <path d="M0 158 H162" stroke="#173F3A" strokeWidth="3" />
-        </g>
-        <circle cx="186" cy="352" r="42" fill="#7FBFAE" opacity=".3" />
-        <path d="M180 310 C 138 338, 142 382, 183 404 C 230 382, 229 336, 180 310 Z" fill="#7FBFAE" opacity=".72" />
-        {Array.from({ length: 30 }).map((_, index) => (
-          <circle
-            key={index}
-            cx={92 + ((index * 67) % 710)}
-            cy={76 + ((index * 43) % 260)}
-            r={index % 4 === 0 ? 2.8 : 1.7}
-            fill={index % 3 === 0 ? '#D7B76A' : '#2E79A8'}
-            opacity=".52"
-          />
-        ))}
-      </svg>
-      <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between border-t border-ink/10 pt-4 text-xs tracking-[0.18em] text-ink/55">
-        <span>歷史</span>
-        <span>城市</span>
-        <span>未來</span>
-      </div>
-    </div>
+    <figure className="hero-preview-card">
+      <img src={mockPainting} alt="台北捷運外牆彩繪現地模擬示意" />
+    </figure>
   );
 }
 
@@ -457,8 +382,8 @@ function VisualNarrative() {
     <section id="narrative" className="section-wrap narrative-band">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionTitle title="視覺敘事" subtitle="從左至右展開的城市文化長卷" />
-        <div className="reveal mt-12 overflow-x-auto pb-5">
-          <div className="timeline-track min-w-[1120px]">
+        <div className="reveal mt-12 timeline-scroll pb-5">
+          <div className="timeline-track">
             {narrative.map(([title, copy], index) => (
               <article key={title} className="timeline-item">
                 <span className="timeline-number">{String(index + 1).padStart(2, '0')}</span>
@@ -479,27 +404,9 @@ function VisualNarrative() {
 
 function MuralRibbon() {
   return (
-    <div className="mural-ribbon">
-      <svg viewBox="0 0 1180 190" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 128 C 110 82, 156 150, 252 100 C 356 46, 446 138, 548 82 C 660 20, 742 120, 840 74 C 958 18, 1052 130, 1180 62 L1180 190 L0 190 Z" fill="#CFE6DF" opacity=".74" />
-        <path d="M0 122 C 142 74, 220 154, 360 104 S 576 44, 720 94 S 958 158, 1180 76" fill="none" stroke="#2E79A8" strokeWidth="5" opacity=".62" />
-        <path d="M0 147 C 132 94, 238 180, 376 132 S 610 72, 758 124 S 968 174, 1180 108" fill="none" stroke="#D7B76A" strokeWidth="2.4" opacity=".82" />
-        <path d="M100 142 C 128 96, 168 80, 216 132" fill="none" stroke="#173F3A" strokeWidth="2.5" opacity=".22" />
-        <path d="M448 130 C 500 84, 544 94, 612 140" fill="none" stroke="#173F3A" strokeWidth="2.5" opacity=".22" />
-        <g transform="translate(655 74)" opacity=".72">
-          <rect x="0" y="28" width="164" height="36" rx="15" fill="#F8F4EA" stroke="#173F3A" strokeWidth="3" />
-          <path d="M20 39 H50 M68 39 H98 M116 39 H144" stroke="#2E79A8" strokeWidth="6" strokeLinecap="round" opacity=".45" />
-        </g>
-        <g transform="translate(300 76)" opacity=".72">
-          <path d="M12 58 C-8 25, 18 0, 52 10 C 82 18, 88 48, 62 70 C 45 84, 24 77, 12 58 Z" fill="#557C6D" />
-          <path d="M20 30 H64 M20 48 H64" stroke="#D7B76A" strokeWidth="2" opacity=".6" />
-        </g>
-        <g transform="translate(860 62)" opacity=".72">
-          <path d="M58 8 C 10 28, 8 76, 56 102 C 106 76, 108 30, 58 8 Z" fill="#7FBFAE" />
-          <path d="M58 16 C 44 44, 44 72, 58 96" stroke="#F8F4EA" strokeWidth="3" fill="none" opacity=".8" />
-        </g>
-      </svg>
-    </div>
+    <figure className="mural-ribbon">
+      <img src={wallPaintingDraft} alt="《流動的故宮》彩繪長卷總構圖示意" loading="lazy" />
+    </figure>
   );
 }
 
