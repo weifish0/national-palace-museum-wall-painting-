@@ -188,6 +188,74 @@ body {
   color: var(--ink);
 }
 
+.visual-preview-band {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(207, 230, 223, 0.18)),
+    radial-gradient(circle at 18% 18%, rgba(215, 183, 106, 0.12), transparent 27rem),
+    radial-gradient(circle at 86% 72%, rgba(46, 121, 168, 0.1), transparent 31rem);
+}
+
+.image-feature {
+  display: grid;
+  gap: 1rem;
+}
+
+.image-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 24px 70px rgba(23, 63, 58, 0.12);
+}
+
+.image-frame::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(23, 63, 58, 0.05);
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scroll-composition {
+  background: #050706;
+}
+
+.scroll-composition img {
+  aspect-ratio: 2172 / 724;
+  object-fit: cover;
+}
+
+.onsite-study .image-frame img {
+  aspect-ratio: 1916 / 821;
+  object-fit: cover;
+}
+
+.image-feature figcaption {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  border-top: 1px solid rgba(23, 63, 58, 0.12);
+  padding-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(23, 63, 58, 0.66);
+}
+
+.image-feature figcaption span {
+  font-family: 'Noto Serif TC', 'Songti TC', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 .art-card,
 .element-card,
 .specification-card,
@@ -554,5 +622,19 @@ body {
 
   .swatch-card {
     grid-template-columns: 5.4rem 1fr;
+  }
+
+  .image-feature figcaption {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .scroll-composition {
+    overflow-x: auto;
+  }
+
+  .scroll-composition img {
+    width: 54rem;
+    max-width: none;
   }
 }

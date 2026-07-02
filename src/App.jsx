@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import {
-  Building2,
   CircleDotDashed,
   Gem,
   Landmark,
@@ -11,6 +10,8 @@ import {
   TrainFront,
   Waves,
 } from 'lucide-react';
+import mockPainting from '../assets/mock painting.png';
+import wallPaintingDraft from '../assets/wall painting draft.png';
 
 const conceptCards = [
   {
@@ -175,6 +176,7 @@ function App() {
       <SiteHeader />
       <Hero />
       <ProjectOverview />
+      <VisualPreview />
       <Concept />
       <VisualNarrative />
       <KeyElements />
@@ -183,6 +185,51 @@ function App() {
       <ColorSystem />
       <Closing />
     </main>
+  );
+}
+
+function VisualPreview() {
+  return (
+    <section id="visual-preview" className="section-wrap visual-preview-band">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] lg:items-end">
+          <SectionTitle title="視覺示意" subtitle="從總構圖到現地牆面，讓長卷進入城市" />
+          <p className="reveal proposal-copy max-w-3xl lg:justify-self-end">
+            兩張示意圖分別呈現作品的完整敘事長卷，以及彩繪落於街道現場後的觀看尺度。前者確認歷史、文物、捷運與城市之間的流動關係；後者回應行人視角、樹影、街廓與長牆本身的公共性。
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6">
+          <figure className="reveal image-feature">
+            <div className="image-frame scroll-composition">
+              <img
+                src={wallPaintingDraft}
+                alt="《流動的故宮》彩繪長卷總構圖示意"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>長卷總構圖</span>
+              以山水、故宮建築、青銅器、書法、青花瓷、捷運列車、翠玉白菜與台北天際線串聯一段可步行閱讀的文化旅程。
+            </figcaption>
+          </figure>
+
+          <figure className="reveal image-feature onsite-study" style={{ transitionDelay: '120ms' }}>
+            <div className="image-frame">
+              <img
+                src={mockPainting}
+                alt="台北捷運外牆彩繪現地模擬示意"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>現地模擬</span>
+              將彩繪置入街道尺度中觀察，使作品不只停留於圖像本身，也能與樹蔭、步行動線、轉角視線與城市日常共同成立。
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -196,6 +243,9 @@ function SiteHeader() {
         <div className="hidden items-center gap-8 text-sm text-ink/72 md:flex">
           <a href="#overview" className="nav-link">
             專案概述
+          </a>
+          <a href="#visual-preview" className="nav-link">
+            視覺示意
           </a>
           <a href="#narrative" className="nav-link">
             視覺敘事
