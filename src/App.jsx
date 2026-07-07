@@ -2,15 +2,14 @@ import { useEffect } from 'react';
 import {
   CircleDotDashed,
   Gem,
-  Landmark,
   Leaf,
   Mountain,
   PenLine,
-  Sparkles,
   TrainFront,
   Waves,
 } from 'lucide-react';
 import mockPainting from '../assets/mock painting.png';
+import posterImage from '../assets/poster.png';
 import wallPaintingDraft from '../assets/wall painting draft.png';
 
 const conceptCards = [
@@ -21,97 +20,80 @@ const conceptCards = [
     icon: Waves,
   },
   {
-    title: '城市的長卷',
+    title: '工程的連結',
     copy:
-      '狹長牆面被視為一卷當代山水。行人移動的步伐，成為觀看作品的時間軸；每一段畫面都是旅程中的一站，從山水、宮殿、文物，逐漸抵達台北城市與未來光景。',
+      '捷運工程不只是交通建設，也是一段城市共同完成的時間。高架、軌道、施工機具與列車被轉化為畫面中的節奏，讓建設過程與文化記憶並置。',
     icon: Mountain,
   },
   {
-    title: '通勤的美學',
+    title: '城市的共融',
     copy:
-      '捷運的速度線被轉化為書法筆勢、雲霧軌跡與城市光流。日常通勤不只是移動，也能成為一次短暫而美好的文化相遇。',
+      '作品在公共空間中呈現多元包容，使故宮文化、捷運工程與市民日常交會。日常通勤不只是移動，也能成為一次短暫而美好的文化相遇。',
     icon: TrainFront,
   },
 ];
 
 const narrative = [
-  ['台北山水入口', '遠山、雲霧與流動線條，為旅程揭開序幕。'],
-  ['故宮啟程', '故宮建築輪廓從山水間浮現，象徵文化入口。'],
-  ['青銅器時代', '青銅器紋樣帶出古文明的重量與時間感。'],
-  ['書法流動', '抽象筆觸化為捷運速度線，使文字精神轉為城市動能。'],
-  ['山水長卷', '宋代山水意象延展成河流、道路與城市節奏。'],
-  ['青花瓷城市', '青花瓷紋路轉化為捷運路網與城市脈絡。'],
-  ['捷運穿越故宮', '現代列車穿越文物、山水與城市，成為整體主視覺中心。'],
-  ['翠玉白菜城市綠洲', '經典典藏轉化為玉綠色的城市生命力。'],
-  ['台北天際線與未來光點', '城市、山景、河岸與數位光點收束，指向未來的文化延伸。'],
+  ['源起', '遠山與雲霧開啟文化長卷，為捷運沿線的城市旅程揭開序幕。'],
+  ['典藏', '青銅器、陶瓷與書畫意象浮現，呈現故宮典藏的時間厚度。'],
+  ['工藝與營造', '施工平台、機具與工程線條進入畫面，讓建設進程成為公共記憶的一部分。'],
+  ['軌道延伸', '高架與軌道向城市伸展，串聯文化、工程與日常動線。'],
+  ['日常穿梭', '列車與行人景象交會，使捷運成為城市生活的連結介面。'],
+  ['城市遠景', '台北天際線、山景與流線收束，指向未來的城市脈動。'],
 ];
 
 const elements = [
   {
-    title: '山水與雲霧',
+    title: '山水意境',
     copy:
-      '山水建立東方空間感，也作為段落之間的柔性轉場。雲霧讓牆面不只是平面，而像一段正在展開的空間旅程。',
+      '山水建立東方空間感，也作為故宮文化段落的柔性開場。雲霧讓牆面不只是平面，而像一段正在展開的城市旅程。',
     icon: Mountain,
   },
   {
-    title: '故宮建築輪廓',
+    title: '典藏器物',
     copy:
-      '以輪廓與比例暗示故宮意象，不追求寫實複製，而是讓建築成為文化入口的象徵。',
-    icon: Landmark,
-  },
-  {
-    title: '青銅器紋樣',
-    copy:
-      '青銅器承載歷史厚度，紋樣可轉化為可遠距辨識的幾何節奏，讓古文明以現代方式進入街道。',
+      '青銅器與陶瓷承載歷史厚度，紋樣可轉化為遠距可辨識的幾何節奏，讓古文明以現代方式進入街道。',
     icon: CircleDotDashed,
   },
   {
-    title: '書法筆觸',
+    title: '書畫筆韻',
     copy:
-      '不放可讀文字，避免資訊干擾。以抽象筆勢表現速度、氣韻與文化流動。',
+      '書畫線條不作為資訊文字，而是轉化成速度、氣韻與文化流動，呼應捷運行進的節奏。',
     icon: PenLine,
   },
   {
-    title: '青花瓷紋',
+    title: '捷運工程',
     copy:
-      '藍白曲線連接城市道路、捷運路線與博物館記憶，使瓷器紋樣成為城市路網的一部分。',
-    icon: Waves,
-  },
-  {
-    title: '捷運列車與軌道線',
-    copy:
-      '捷運象徵台北的日常流動。畫面中的列車以抽象方式呈現，避免使用官方識別，但保留城市交通的速度感。',
+      '施工機具、工程架構與軌道延伸被轉譯為畫面節奏，呈現 CF690B 捷運外牆與城市建設的現場感。',
     icon: TrainFront,
   },
   {
-    title: '翠玉白菜',
+    title: '城市脈動',
     copy:
-      '以玉綠形體轉化為城市綠洲，成為整體畫面中最具親和力與辨識度的視覺焦點。',
-    icon: Leaf,
+      '天際線、摩天輪與通勤人群使畫面回到市民日常，讓公共藝術成為城市辨識與生活記憶的交會點。',
+    icon: Waves,
   },
   {
-    title: '數位光點',
+    title: '永續共創',
     copy:
-      '象徵博物館知識的數位化、開放與未來延伸，讓古典文化與當代科技產生連結。',
-    icon: Sparkles,
+      '以柔和色彩與連續構圖降低長牆壓迫，使捷運建設、文化推廣與地方生活形成可共享的公共風景。',
+    icon: Leaf,
   },
 ];
 
 const wallSegments = [
-  '山水入口',
-  '故宮啟程',
-  '青銅器',
-  '書法流動',
-  '山水長卷',
-  '青花瓷',
-  '捷運穿越',
-  '翠玉白菜',
+  '山水啟程',
+  '故宮文化',
+  '典藏器物',
+  '書畫筆韻',
+  '工程起點',
+  '捷運營造',
+  '軌道延伸',
+  '列車穿越',
+  '日常穿梭',
   '城市生活',
-  '捷運站意象',
-  '台北城市',
-  '數位博物館',
-  '未來文化',
-  '側牆收束',
+  '城市遠景',
+  '未來脈動',
 ];
 
 const publicValues = [
@@ -134,12 +116,12 @@ const publicValues = [
 ];
 
 const palette = [
-  ['玉石綠', '#7FBFAE', '代表典藏、生命力與城市綠意。'],
-  ['青花瓷藍', '#2E79A8', '代表記憶、流動與東方工藝的清澈感。'],
-  ['米白', '#F8F4EA', '作為雲霧、留白與牆面呼吸感的基底。'],
-  ['淡金', '#D7B76A', '象徵時間、光線與文化的溫度。'],
-  ['青銅綠', '#557C6D', '承載古文明的重量與歷史層次。'],
-  ['霧灰', '#D7DADD', '平衡牆面背景，使整體更穩重並適合公共空間。'],
+  ['玉青', '#BFD8CF', '代表典藏、山水與城市綠意的清潤基調。'],
+  ['霧藍', '#8FB8C9', '代表捷運流動、城市遠景與開放感。'],
+  ['米白', '#F4F1E8', '作為雲霧、留白與牆面呼吸感的基底。'],
+  ['淺金', '#E7C988', '象徵時間、光線與文化溫度。'],
+  ['青綠', '#6E8F82', '承載古文明的重量與自然層次。'],
+  ['霧灰', '#C8CED2', '平衡工程線條，使整體更穩重並適合公共空間。'],
 ];
 
 function App() {
@@ -193,13 +175,23 @@ function VisualPreview() {
     <section id="visual-preview" className="section-wrap visual-preview-band">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] lg:items-end">
-          <SectionTitle title="視覺示意" subtitle="從總構圖到現地牆面，讓長卷進入城市" />
+          <SectionTitle title="視覺示意" subtitle="以海報總覽整合文化、工程與城市脈動" />
           <p className="reveal proposal-copy max-w-3xl lg:justify-self-end">
-            兩張示意圖分別呈現作品的完整敘事長卷，以及彩繪落於街道現場後的觀看尺度。前者確認歷史、文物、捷運與城市之間的流動關係；後者回應行人視角、樹影、街廓與長牆本身的公共性。
+            新版提案以總覽海報建立審查閱讀順序，將設計理念、視覺敘事、主要元素、牆面配置與色彩系統整合為一張可快速理解的文化工程藍圖。
           </p>
         </div>
 
         <div className="mt-12 grid gap-6">
+          <figure className="reveal image-feature poster-study">
+            <div className="image-frame">
+              <img src={posterImage} alt="《流動的故宮》台北捷運外牆彩繪提案總覽海報" loading="lazy" />
+            </div>
+            <figcaption>
+              <span>提案總覽海報</span>
+              以 CF690B 捷運外牆為場域，整合故宮文化、捷運工程與城市脈動，建立可供審查、溝通與後續深化的整體視覺語言。
+            </figcaption>
+          </figure>
+
           <figure className="reveal image-feature">
             <div className="image-frame scroll-composition">
               <img
@@ -210,7 +202,7 @@ function VisualPreview() {
             </div>
             <figcaption>
               <span>長卷總構圖</span>
-              以山水、故宮建築、青銅器、書法、青花瓷、捷運列車、翠玉白菜與台北天際線串聯一段可步行閱讀的文化旅程。
+              以山水、故宮建築、典藏器物、書畫筆韻、捷運工程與台北天際線串聯一段可步行閱讀的文化旅程。
             </figcaption>
           </figure>
 
@@ -278,7 +270,7 @@ function Hero() {
             「讓典藏不只被凝視，也隨著城市的步伐流動。」
           </p>
           <p className="mt-10 max-w-fit border-y border-ink/10 py-4 text-sm tracking-[0.16em] text-ink/66">
-            台北捷運外牆｜約 34.9m × 2.4m｜公共藝術彩繪提案
+            CF690B 捷運外牆｜約 34m｜公共藝術彩繪提案
           </p>
         </div>
         <div className="reveal hero-scroll-wrap" style={{ transitionDelay: '160ms' }}>
@@ -313,7 +305,7 @@ function HeroOrnaments() {
 function CulturalScroll() {
   return (
     <figure className="hero-preview-card">
-      <img src={mockPainting} alt="台北捷運外牆彩繪現地模擬示意" />
+      <img src={posterImage} alt="《流動的故宮》台北捷運外牆彩繪提案總覽海報" />
     </figure>
   );
 }
@@ -322,19 +314,19 @@ function ProjectOverview() {
   return (
     <section id="overview" className="section-wrap">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[0.36fr_0.64fr] md:px-8">
-        <SectionTitle title="專案概述" subtitle="城市與博物館之間的過渡空間" />
+        <SectionTitle title="專案概述" subtitle="文化、工程與城市之間的過渡空間" />
         <div className="reveal">
           <p className="proposal-copy">
-            本提案以台北捷運外牆為載體，將故宮典藏的文化深度轉譯為城市日常可親近的公共藝術。作品不是單純將文物排列於牆面，而是以流動線條串聯山水、器物、書法、城市與捷運速度，使原本沉默的長牆成為一段可行走、可停留、可拍照、可感受的文化廊道。
+            本案以 CF690B 捷運外牆彩繪為載體，將故宮典藏的文化深度、捷運工程的時間進程與台北城市脈動整合為可親近的公共藝術。作品不是單純將文物排列於牆面，而是以流動線條串聯山水、器物、書畫、施工場景、軌道與城市遠景，使原本沉默的長牆成為一段可行走、可停留、可拍照、可感受的文化廊道。
           </p>
           <p className="mt-7 font-serif text-3xl leading-relaxed text-bronze md:text-4xl">
-            這面牆將不只是街道邊界，而是城市與博物館之間的過渡空間。
+            這面牆將不只是街道邊界，而是故宮文化、捷運建設與市民日常之間的過渡空間。
           </p>
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {[
-              ['總長', '約 34.9m'],
-              ['主牆', '約 32.5m'],
-              ['高度', '約 2.4m'],
+              ['牆面', 'CF690B'],
+              ['總長', '約 34m'],
+              ['比例', '35 / 35 / 30'],
             ].map(([label, value]) => (
               <div key={label} className="metric-card">
                 <span>{label}</span>
@@ -436,19 +428,19 @@ function WallStrategy() {
   return (
     <section id="wall" className="section-wrap wall-band">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionTitle title="牆面配置策略" subtitle="以總構圖統整，分段校正、銜接與施工溝通" />
+        <SectionTitle title="牆面配置策略" subtitle="以 35 / 35 / 30 建立文化、工程與城市節奏" />
         <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
           <div className="reveal specification-card">
             <p>
-              由於牆面尺度狹長，設計上建議先建立一張整體總構圖，再將牆面分段處理，方便設計校正、後期拼接與施工溝通。
+              由於牆面尺度狹長，設計上以整體總構圖統整後再分段深化。新版海報將牆面閱讀比例設定為故宮文化 35%、捷運工程 35%、城市脈動 30%，讓文化敘事、施工現場與城市遠景形成清楚而連續的節奏。
             </p>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
-                ['主牆', '約 32.5m，可分為 13 段，每段約 2.5m。'],
-                ['側牆', '約 2.4m，可作為轉角收尾。'],
-                ['總高度', '約 2.4m。'],
-                ['主要彩繪區', '約 2.0m。'],
-                ['基座建議', '底部約 40cm 保留低彩度基座，降低視覺干擾並增加牆面穩定感。'],
+                ['故宮文化', '約 35%，以山水、宮殿、器物與書畫建立文化入口。'],
+                ['捷運工程', '約 35%，以施工機具、工程平台與軌道延伸呈現建設進程。'],
+                ['城市脈動', '約 30%，以列車、通勤人群與台北遠景收束公共記憶。'],
+                ['總長', '約 34 公尺，適合以步行速度分段閱讀。'],
+                ['基座建議', '底部保留低彩度基座，降低視覺干擾並增加牆面穩定感。'],
                 ['銜接方式', '分段邊緣以雲霧、軌道、山勢與流線銜接，避免重要主體落在接縫處。'],
               ].map(([term, detail]) => (
                 <div key={term}>
@@ -460,9 +452,23 @@ function WallStrategy() {
           </div>
           <div className="reveal specification-card" style={{ transitionDelay: '120ms' }}>
             <p>
-              翠玉白菜、捷運列車、台北天際線等主視覺元素應落在完整段落中，確保施工與觀看效果。整體分段以閱讀節奏為主，讓牆面在步行速度下仍能保持連續性。
+              典藏器物、捷運工程、列車與台北天際線等主視覺元素應落在完整段落中，確保施工與觀看效果。整體分段以閱讀節奏為主，讓牆面在步行速度下仍能保持連續性。
             </p>
-            <div className="mt-8 wall-strip" aria-label="十四段牆面配置示意">
+            <div className="mt-8 wall-ratio" aria-label="故宮文化、捷運工程、城市脈動比例示意">
+              <div className="ratio-part culture">
+                <span>故宮文化</span>
+                <strong>35%</strong>
+              </div>
+              <div className="ratio-part engineering">
+                <span>捷運工程</span>
+                <strong>35%</strong>
+              </div>
+              <div className="ratio-part city">
+                <span>城市脈動</span>
+                <strong>30%</strong>
+              </div>
+            </div>
+            <div className="mt-8 wall-strip" aria-label="十二段牆面配置示意">
               {wallSegments.map((segment, index) => (
                 <div key={segment} className="wall-segment">
                   <span>{index + 1}</span>
@@ -531,7 +537,7 @@ function Closing() {
           「這面牆，不只是被彩繪的牆；它將成為城市裡一段可以步行的博物館。」
         </h2>
         <p className="reveal mx-auto mt-9 max-w-3xl text-xl leading-9 text-ink/70 md:text-2xl">
-          《流動的故宮》希望讓歷史不再遙遠，讓每一次通勤、等待與經過，都成為與文化相遇的片刻。
+          在捷運串連的城市中，遇見永恆的故宮之美。
         </p>
       </div>
     </section>

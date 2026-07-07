@@ -181,7 +181,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 50% 44%;
 }
 
 .hero-preview-card::after {
@@ -253,6 +253,15 @@ body {
 
 .scroll-composition img {
   aspect-ratio: 2172 / 724;
+  object-fit: cover;
+}
+
+.poster-study .image-frame {
+  background: #f4f1e8;
+}
+
+.poster-study .image-frame img {
+  aspect-ratio: 1672 / 941;
   object-fit: cover;
 }
 
@@ -472,7 +481,7 @@ body {
 
 .wall-strip {
   display: grid;
-  grid-template-columns: repeat(14, minmax(4.75rem, 1fr));
+  grid-template-columns: repeat(12, minmax(4.75rem, 1fr));
   overflow-x: auto;
   max-width: 100%;
   border: 1px solid rgba(23, 63, 58, 0.11);
@@ -486,9 +495,12 @@ body {
 }
 
 .wall-segment:nth-child(7),
-.wall-segment:nth-child(8),
-.wall-segment:nth-child(14) {
+.wall-segment:nth-child(8) {
   background: rgba(215, 183, 106, 0.15);
+}
+
+.wall-segment:nth-child(n + 9) {
+  background: rgba(143, 184, 201, 0.13);
 }
 
 .wall-segment span {
@@ -505,6 +517,52 @@ body {
   font-weight: 500;
   line-height: 1.45;
   color: rgba(23, 63, 58, 0.78);
+}
+
+.wall-ratio {
+  display: grid;
+  grid-template-columns: 35fr 35fr 30fr;
+  min-height: 5.6rem;
+  border: 1px solid rgba(23, 63, 58, 0.12);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.ratio-part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-right: 1px solid rgba(23, 63, 58, 0.12);
+}
+
+.ratio-part:last-child {
+  border-right: 0;
+}
+
+.ratio-part span {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: rgba(23, 63, 58, 0.66);
+}
+
+.ratio-part strong {
+  font-family: 'Noto Serif TC', 'Songti TC', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ratio-part.culture {
+  background: rgba(191, 216, 207, 0.38);
+}
+
+.ratio-part.engineering {
+  background: rgba(231, 201, 136, 0.24);
+}
+
+.ratio-part.city {
+  background: rgba(143, 184, 201, 0.24);
 }
 
 .value-block {
@@ -645,7 +703,7 @@ body {
 
   .hero-preview-card {
     height: auto;
-    aspect-ratio: 1916 / 821;
+    aspect-ratio: 1672 / 941;
   }
 
   .timeline-track {
@@ -699,7 +757,20 @@ body {
   }
 
   .wall-strip {
-    min-width: 930px;
+    min-width: 800px;
+  }
+
+  .wall-ratio {
+    grid-template-columns: 1fr;
+  }
+
+  .ratio-part {
+    border-right: 0;
+    border-bottom: 1px solid rgba(23, 63, 58, 0.12);
+  }
+
+  .ratio-part:last-child {
+    border-bottom: 0;
   }
 
   .value-block {
