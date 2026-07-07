@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import mockPainting from '../assets/mock painting.png';
 import posterImage from '../assets/poster.png';
+import heroSectionImage from '../assets/hero-section.png';
 import wallPaintingDraft from '../assets/wall painting draft.png';
 
 const conceptCards = [
@@ -258,9 +259,9 @@ function Hero() {
   return (
     <section id="top" className="hero-section relative min-h-[92svh] overflow-hidden pt-24">
       <HeroOrnaments />
-      <div className="relative z-10 mx-auto grid min-h-[calc(92svh-6rem)] max-w-7xl items-center gap-12 px-5 pb-16 md:grid-cols-[0.92fr_1.08fr] md:px-8">
+      <div className="relative z-10 mx-auto grid min-h-[calc(92svh-6rem)] max-w-7xl items-center gap-12 px-5 pb-16 md:grid-cols-[0.78fr_1.22fr] md:px-8">
         <div className="reveal max-w-3xl">
-          <h1 className="hero-title font-serif text-[clamp(4.15rem,10vw,9.3rem)] font-semibold leading-[0.95] tracking-normal text-ink">
+          <h1 className="hero-title font-serif text-[clamp(3.25rem,5vw,4rem)] font-semibold leading-[0.95] tracking-normal text-ink">
             《流動的故宮》
           </h1>
           <p className="mt-7 max-w-2xl text-[clamp(1.35rem,3vw,2.65rem)] font-light leading-tight text-bronze">
@@ -305,7 +306,7 @@ function HeroOrnaments() {
 function CulturalScroll() {
   return (
     <figure className="hero-preview-card">
-      <img src={posterImage} alt="《流動的故宮》台北捷運外牆彩繪提案總覽海報" />
+      <img src={heroSectionImage} alt="《流動的故宮》台北捷運外牆彩繪提案總覽海報" />
     </figure>
   );
 }

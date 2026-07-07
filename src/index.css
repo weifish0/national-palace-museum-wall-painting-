@@ -170,9 +170,9 @@ body {
 .hero-preview-card {
   position: relative;
   overflow: hidden;
-  height: 370px;
+  aspect-ratio: 1672 / 941;
   border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.5);
+  background: #f4f1e8;
   box-shadow: 0 24px 70px rgba(23, 63, 58, 0.12);
 }
 
@@ -180,8 +180,7 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 44%;
+  object-fit: contain;
 }
 
 .hero-preview-card::after {
@@ -702,7 +701,6 @@ body {
   }
 
   .hero-preview-card {
-    height: auto;
     aspect-ratio: 1672 / 941;
   }
 
